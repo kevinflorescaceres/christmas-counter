@@ -39,6 +39,7 @@ class RoutesTest(unittest.TestCase):
         with patch("app.compute_target", return_value=(now, datetime(2026, 12, 25, tzinfo=TZ))):
             html = self.client.get("/").get_data(as_text=True)
         self.assertIn('id="celebrate">', html)
+        self.assertIn('id="countdown" hidden>', html)
         self.assertIn('id="d">0<', html)
 
     def test_index_hides_celebration_before_christmas(self):
@@ -46,6 +47,7 @@ class RoutesTest(unittest.TestCase):
         with patch("app.compute_target", return_value=(now, datetime(2026, 12, 25, tzinfo=TZ))):
             html = self.client.get("/").get_data(as_text=True)
         self.assertIn('id="celebrate" hidden>', html)
+        self.assertIn('id="countdown">', html)
 
 
 if __name__ == "__main__":

@@ -44,7 +44,33 @@ h1 {
 .label { margin-top: 6px; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .8px; }
 .muted { color: var(--muted); font-size: 14px; margin-top: 16px; }
 .pill { border:1px solid rgba(255,255,255,.15); border-radius:999px; padding: 3px 10px; margin-right:6px; }
-.celebrate { margin-top:14px; font-size: 20px; }
+.celebrate { text-align:center; font-size: 20px; line-height:1.5; }
+.celebrate h1 { font-size: clamp(36px, 8vw, 64px); line-height:1.1; color: var(--accent); }
+.celebrate p { margin: 10px auto; max-width: 34em; }
+.celebrate .santa { font-size: 88px; line-height:1; animation: saludo 2.4s ease-in-out infinite; }
+.snow { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+.snow span {
+  position:absolute; top:-40px; color:#fff; opacity:.5;
+  animation: nieve 11s linear infinite;
+}
+.snow span:nth-child(1)  { left:4%;  animation-delay:-2s; }
+.snow span:nth-child(2)  { left:12%; animation-delay:-8s; font-size:14px; }
+.snow span:nth-child(3)  { left:21%; animation-delay:-5s; font-size:28px; }
+.snow span:nth-child(4)  { left:29%; animation-delay:-10s; }
+.snow span:nth-child(5)  { left:38%; animation-delay:-1s; font-size:14px; }
+.snow span:nth-child(6)  { left:46%; animation-delay:-7s; }
+.snow span:nth-child(7)  { left:55%; animation-delay:-4s; font-size:28px; }
+.snow span:nth-child(8)  { left:63%; animation-delay:-9s; font-size:14px; }
+.snow span:nth-child(9)  { left:72%; animation-delay:-3s; }
+.snow span:nth-child(10) { left:80%; animation-delay:-6s; font-size:28px; }
+.snow span:nth-child(11) { left:88%; animation-delay:-11s; font-size:14px; }
+.snow span:nth-child(12) { left:95%; animation-delay:-5.5s; }
+@keyframes nieve { to { transform: translate(30px, calc(100vh + 80px)) rotate(200deg); } }
+@keyframes saludo { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .snow { display:none; }
+  .celebrate .santa { animation:none; }
+}
 @media (max-width: 640px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
 }

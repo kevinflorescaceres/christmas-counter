@@ -27,7 +27,7 @@ The countdown is computed twice, and both sides must agree on the same rule:
   timezone**, overwriting the server-rendered numbers by element id (`d/h/m/s` tiles and
   `days/hours/minutes/seconds` inline text). So the displayed countdown follows the visitor's timezone, not the server's.
 
-The shared rule: all of 25 Dec still counts as "this" Christmas (show the celebration, counters at 0); only from
+The shared rule: all of 25 Dec still counts as "this" Christmas (show `#celebrate`, hide `#countdown`); only from
 26 Dec does the target move to next year. Change it in both `compute_target` and `targetFor`, and keep the
 element ids in the template in sync with the JS and with the assertions in `test_app.py`.
 

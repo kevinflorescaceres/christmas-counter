@@ -4,6 +4,7 @@
 {% block body %}
 <main class="container">
   <section class="card">
+    <div id="countdown"{% if is_christmas %} hidden{% endif %}>
     <h1>Cuenta regresiva para Navidad 🎄</h1>
     <p class="sub">
       Faltan <strong id="days">{{ days }}</strong> días,
@@ -37,7 +38,18 @@
       <span class="pill" id="client-tz">Tu zona horaria: detectando…</span>
     </p>
 
-    <p class="celebrate" id="celebrate"{% if not is_christmas %} hidden{% endif %}>🎁 ¡Feliz Navidad! 🎅</p>
+    </div>
+
+    <div class="celebrate" id="celebrate"{% if not is_christmas %} hidden{% endif %}>
+      <div class="snow" aria-hidden="true">
+        {% for _ in range(12) %}<span>❄</span>{% endfor %}
+      </div>
+      <p class="santa" aria-hidden="true">🎅</p>
+      <h1>¡Feliz Navidad!</h1>
+      <p>Se acabó la cuenta: ¡es hoy!</p>
+      <p>Abre los regalos, repite pan de pascua y pon cara de sorpresa si te tocaron calcetines. 🧦</p>
+      <p class="muted">El Viejo Pascuero ya pasó. Las galletas que faltan fueron él. 🍪</p>
+    </div>
   </section>
 </main>
 {% endblock %}

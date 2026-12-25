@@ -8,6 +8,7 @@
   const minutesInline = document.getElementById("minutes");
   const secondsInline = document.getElementById("seconds");
   const celebrate = document.getElementById("celebrate");
+  const countdown = document.getElementById("countdown");
   const clientTz = document.getElementById("client-tz");
 
   function pad(n){ return n.toString().padStart(2,'0'); }
@@ -28,12 +29,14 @@
 
     if (ms <= 0){
       if (celebrate) celebrate.hidden = false;
+      if (countdown) countdown.hidden = true;
       [d,h,m,s].forEach(el => { if (el) el.textContent = "0"; });
       [daysInline,hoursInline,minutesInline,secondsInline].forEach(el => { if (el) el.textContent = "0"; });
       return;
     }
 
     if (celebrate) celebrate.hidden = true;
+    if (countdown) countdown.hidden = false;
     const totalSeconds = Math.floor(ms/1000);
     const days = Math.floor(totalSeconds / 86400);
     const hours = Math.floor((totalSeconds % 86400) / 3600);
